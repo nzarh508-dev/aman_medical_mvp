@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}ملف الطوارئ — {{ p.full_name }}{% endblock %}
+
+{% block content %}
+<div class="card" style="border-top:6px solid var(--red);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <h1 style="margin:0;color:var(--red);font-size:1.35rem;">صفحة الطوارئ — ملف المستفيد</h1>
+    <span style="background:#ffebee;color:var(--red);padding:5px 12px;border-radius:999px;font-weight:bold;">
+      فصيلة الدم: {{ p.blood_type }}
+    </span>
+  </div>
+
+  <p style="margin:10px 0 4px;"><strong>الاسم:</strong> {{ p.full_name }}</p>
+  <p style="margin:4px 0;"><strong>تاريخ الميلاد:</strong> {{ p.birth_date }}</p>
+  <p style="margin:4px 0;"><strong>الحساسية:</strong> {{ p.allergies if p.allergies else "لا توجد حساسية مسجلة" }}</p>
+  <p style="margin:4px 0;"><strong>الأمراض المزمنة:</strong> {{ p.chronic_conditions if p.chronic_conditions else "لا توجد أمراض مزمنة مسجلة" }}</p>
+  <p style="margin:4px 0;"><strong>الأدوية الحالية:</strong> {{ p.medications if p.medications else "لا توجد أدوية مسجلة" }}</p>
+  <p style="margin:4px 0;"><strong>ملاحظات عاجلة للمسعف:</strong> {{ p.urgent_notes if p.urgent_notes else "لا توجد ملاحظات إضافية" }}</p>
+
+  <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+
+  <h2 style="font-size:1.08rem;color:var(--blue);margin-top:0;">أرقام التواصل الفوري</h2>
+  <p style="margin:4px 0 10px;">
+    <strong>المسؤول الأول:</strong> {{ p.contact1_name }} ({{ p.contact1_relation }}) — {{ p.contact1_phone }}
+  </p>
+  <a class="btn btn-blue" href="tel:{{ p.contact1_phone }}" style="margin-bottom:10px;">
+    اتصال فوري بـ {{ p.contact1_name }}
+  </a>
+
+  {% if p.contact2_phone %}
+    <p style="margin:10px 0 8px;">
+      <strong>المسؤول الاحتياطي:</strong> {{ p.contact2_name or "جهة ثانية" }} {% if p.contact2_relation %}({{ p.contact2_relation }}){% endif %} — {{ p.contact2_phone }}
+    </p>
+    <a class="btn btn-blue" href="tel:{{ p.contact2_phone }}" style="margin-bottom:10px;opacity:0.92;">
+      اتصال بالرقم الاحتياطي
+    </a>
+  {% endif %}
+
+  <a class="btn btn-red" href="tel:997" style="margin-top:6px;">اتصال بالإسعاف (997)</a>
+
+  <button type="button" id="shareLocBtn" class="btn btn-blue" style="margin-top:10px;background:#2e7d32;">
+    مشاركة الموقع الحالي عبر واتساب
+  </button>
+  <p id="locStatus" style="font-size:0.88rem;color:var(--muted);margin-top:8px;"></p>
+</div>
+
+<div class="card">
+  <h2 style="font-size:1.05rem;color:var(--blue);margin-top:0;">تحديث بيانات الملف (يتطلب رمز PIN)</h2>
+  <form method="POST" action="{{ url_for('aman_medica.edit_profile', tag_uid=p.tag_uid) }}">
+    <div class="field">
+      <label for="edit_pin">رمز PIN *</label>
+      <input id="edit_pin" name="edit_pin" type="password" inputmode="numeric" required />
+    </div>
+    <div class="field">
+      <label for="allergies">الحساسية</label>
+      <input name="allergies" type="text" value="{{ p.allergies }}" />
+    </div>
+    <div class="field">
+      <label for="chronic_conditions">الأمراض المزمنة</label>
+      <input name="chronic_conditions" type="text" value="{{ p.chronic_conditions }}" />
+    </div>
+    <div class="field">
+      <label for="medications">الأدوية الحالية</label>
+      <input name="medications" type="text" value="{{ p.medications }}" />
+    </div>
+    <div class="field">
+      <label for="urgent_notes">ملاحظات عاجلة</label>
+      <textarea name="urgent_notes">{{ p.urgent_notes }}</textarea>
+    </div>
+    <div class="field">
+      <label for="contact1_phone">رقم الطوارئ الأساسي</label>
+      <input name="contact1_phone" type="tel" value="{{ p.contact1_phone }}" />
+    </div>
+    <button type="submit" class="btn btn-blue">حفظ التعديلات</button>
+  </form>
+</div>
+
+<div id="profileMeta"
+     data-phone="{{ p.contact1_phone | e }}"
+     data-name="{{ p.full_name | e }}"
+     style="display:none;"></div>
+     <script>
+document.getElementById("shareLocBtn").addEventListener("click", function () {
+  const status = document.getElementById("locStatus");
+  const meta = document.getElementById("profileMeta");
+  const rawPhone = meta ? meta.dataset.phone : "";
+  const fullName = meta ? meta.dataset.name : "";
+  const phone = rawPhone.replace(/[^0-9]/g, "");
+
+  if (!navigator.geolocation) {
+    status.textContent = "المتصفح لا يدعم تحديد الموقع الجغرافي.";
+    return;
+  }
+
+  status.textContent = "جاري تحديد الموقع...";
+  navigator.geolocation.getCurrentPosition(
+    function (pos) {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      const mapsUrl = "https://maps.google.com/?q=" + lat + "," + lng;
+      const msg = "بلاغ طوارئ لأمان ميديكا (" + fullName + ") - الموقع الحالي: " + mapsUrl;
+      const text = encodeURIComponent(msg);
+      const waUrl = phone
+        ? "https://wa.me/" + phone + "?text=" + text
+        : "https://wa.me/?text=" + text;
+      status.textContent = "تم تحديد الموقع. يتم فتح واتساب...";
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    },
+    function () {
+      status.textContent = "تعذر الحصول على الموقع. يرجى السماح بالوصول للموقع أو الاتصال هاتفياً.";
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+});
+</script>
+{% endblock %}

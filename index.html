@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}أمان ميديكا — سوار وبطاقة الطوارئ الذكية عبر NFC{% endblock %}
+
+{% block content %}
+<div class="card" style="border-top:6px solid var(--blue);text-align:center;padding:26px 20px;">
+  <span style="display:inline-block;background:#e3f2fd;color:var(--blue);padding:5px 14px;border-radius:999px;font-weight:bold;font-size:0.88rem;margin-bottom:10px;">
+    منصة تعريف طوارئ عربية عبر تقنية NFC
+  </span>
+  <h1 style="margin:6px 0 10px;color:var(--blue);font-size:1.55rem;">
+    بياناتك المنقذة للحياة في متناول المسعف بلمسة واحدة
+  </h1>
+  <p style="color:var(--muted);margin:0 auto 20px;max-width:580px;">
+    أساور سيليكونية وبطاقات طوارئ ذكية صُممت خصيصاً للأطفال وكبار السن وذوي الاحتياجات الخاصة، لتعرض البيانات الطبية الحساسة وأرقام الطوارئ فوراً عند مسح الشريحة بالجوال دون تعقيد.
+  </p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+    <a href="{{ url_for('aman_medica.activate') }}" class="btn btn-red" style="max-width:260px;">
+      تفعيل سوار أو بطاقة الآن
+    </a>
+    <a href="{{ url_for('aman_medica.privacy') }}" class="btn btn-blue" style="max-width:220px;">
+      الخصوصية والأمان
+    </a>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;color:var(--red);font-size:1.2rem;">كيف تعمل «أمان ميديكا»؟</h2>
+  <p style="margin:8px 0;"><strong>1. تفعيل الملف:</strong> يدخل ولي الأمر أو المستفيد فصيلة الدم، الحساسيات، الأمراض المزمنة، الأدوية، وأرقام الطوارئ مع تعيين رمز <code>PIN</code> خاص للتعديل.</p>
+  <p style="margin:8px 0;"><strong>2. ارتداء السوار السيليكوني:</strong> سوار عملي ومريح وثابت على المعصم مناسب للاستخدام اليومي للأطفال وكبار السن وذوي الاحتياجات الخاصة.</p>
+  <p style="margin:8px 0;"><strong>3. قراءة فورية في الطوارئ:</strong> عند تقريب الهاتف من الشريحة، تفتح صفحة الطوارئ مباشرة مع أزرار اتصال سريع بالأسرة والإسعاف (997) وإمكانية مشاركة الموقع.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;color:var(--blue);font-size:1.2rem;">الفئات الأكثر استفادة</h2>
+  <ul style="margin:8px 0 0;padding-right:20px;color:var(--text);">
+    <li style="margin-bottom:8px;"><strong>الأطفال:</strong> في المدارس، الرحلات، والأماكن العامة لتسهيل التعريف السريع والوصول لولي الأمر.</li>
+    <li style="margin-bottom:8px;"><strong>كبار السن:</strong> لمن يعانون من أمراض مزمنة أو صعوبة في تذكر التفاصيل أو الأدوية وقت الطوارئ.</li>
+    <li style="margin-bottom:0;"><strong>ذوو الاحتياجات الخاصة:</strong> توفير وسيلة تعريف واضحة ومباشرة تحفظ سلامتهم وتسرّع الاستجابة.</li>
+  </ul>
+</div>
+{% endblock %}

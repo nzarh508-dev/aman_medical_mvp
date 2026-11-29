@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}تفعيل أسورة / بطاقة الطوارئ — أمان ميديكا{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1 style="margin-top:0;color:var(--blue);font-size:1.35rem;">تفعيل ملف الطوارئ</h1>
+  <p style="color:var(--muted);margin-top:0;">أدخل بيانات المستفيد الأساسية وأرقام الطوارئ لربطها بالأسورة أو البطاقة الذكية.</p>
+
+  <form method="POST">
+    <div class="field">
+      <label for="tag_uid">معرّف الأسورة أو البطاقة (Tag ID) *</label>
+      <input id="tag_uid" name="tag_uid" type="text" value="{{ tag_uid }}" placeholder="مثال: AM-1001" required />
+    </div>
+
+    <div class="field">
+      <label for="full_name">الاسم الكامل *</label>
+      <input id="full_name" name="full_name" type="text" value="{{ v.get('full_name', '') }}" required />
+    </div>
+
+    <div class="field">
+      <label for="birth_date">تاريخ الميلاد *</label>
+      <input id="birth_date" name="birth_date" type="date" value="{{ v.get('birth_date', '') }}" required />
+    </div>
+
+    <div class="field">
+      <label for="blood_type">فصيلة الدم *</label>
+      <select id="blood_type" name="blood_type" required>
+        <option value="">اختر فصيلة الدم</option>
+        {% for bt in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "غير معروفة"] %}
+          <option value="{{ bt }}" {% if v.get('blood_type') == bt %}selected{% endif %}>{{ bt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="allergies">الحساسية الدوائية أو الغذائية</label>
+      <input id="allergies" name="allergies" type="text" value="{{ v.get('allergies', '') }}" placeholder="مثال: البنسلين، الفول السوداني (أو اتركه فارغاً إذا لا يوجد)" />
+    </div>
+
+    <div class="field">
+      <label for="chronic_conditions">الأمراض المزمنة أو الحالات الخاصة</label>
+      <input id="chronic_conditions" name="chronic_conditions" type="text" value="{{ v.get('chronic_conditions', '') }}" placeholder="مثال: الربو، السكري، طيف التوحد" />
+    </div>
+
+    <div class="field">
+      <label for="medications">الأدوية الحالية</label>
+      <input id="medications" name="medications" type="text" value="{{ v.get('medications', '') }}" placeholder="مثال: بخاخ موسع للشعب عند اللزوم" />
+    </div>
+
+    <div class="field">
+      <label for="urgent_notes">ملاحظات طبية عاجلة للمسعف</label>
+      <textarea id="urgent_notes" name="urgent_notes" placeholder="أي تعليمات فورية مهمة في لحظة الطوارئ">{{ v.get('urgent_notes', '') }}</textarea>
+    </div>
+
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+    <h2 style="font-size:1.08rem;color:var(--red);margin-top:0;">جهة الاتصال الأولى في الطوارئ *</h2>
+
+    <div class="field">
+      <label for="contact1_name">اسم المسؤول / ولي الأمر *</label>
+      <input id="contact1_name" name="contact1_name" type="text" value="{{ v.get('contact1_name', '') }}" required />
+    </div>
+
+    <div class="field">
+      <label for="contact1_relation">صلة القرابة *</label>
+      <input id="contact1_relation" name="contact1_relation" type="text" value="{{ v.get('contact1_relation', '') }}" placeholder="مثال: الأب، الأم، الابن" required />
+    </div>
+
+    <div class="field">
+      <label for="contact1_phone">رقم الجوال *</label>
+      <input id="contact1_phone" name="contact1_phone" type="tel" value="{{ v.get('contact1_phone', '') }}" placeholder="05XXXXXXXX" required />
+    </div>
+
+    <h2 style="font-size:1.08rem;color:var(--blue);margin-top:18px;">جهة اتصال احتياطية (اختياري)</h2>
+
+    <div class="field">
+      <label for="contact2_name">الاسم</label>
+      <input id="contact2_name" name="contact2_name" type="text" value="{{ v.get('contact2_name', '') }}" />
+    </div>
+
+    <div class="field">
+      <label for="contact2_relation">صلة القرابة</label>
+      <input id="contact2_relation" name="contact2_relation" type="text" value="{{ v.get('contact2_relation', '') }}" />
+    </div><div class="field">
+      <label for="contact2_phone">رقم الجوال</label>
+      <input id="contact2_phone" name="contact2_phone" type="tel" value="{{ v.get('contact2_phone', '') }}" placeholder="05XXXXXXXX" />
+    </div>
+
+    <div class="field">
+      <label for="edit_pin">رمز PIN لحماية تعديل البيانات (4 إلى 8 أرقام) *</label>
+      <input id="edit_pin" name="edit_pin" type="password" inputmode="numeric" minlength="4" maxlength="8" required />
+    </div>
+
+    <div class="field" style="display:flex;gap:8px;align-items:flex-start;">
+      <input id="consent" name="consent" type="checkbox" required style="width:auto;margin-top:4px;" />
+      <label for="consent" style="font-weight:normal;margin:0;">
+        أوافق على <a href="{{ url_for('aman_medica.privacy') }}" target="_blank">سياسة الخصوصية</a> وعلى عرض هذه البيانات الطبية المختصرة عند مسح الأسورة أو البطاقة في حالات الطوارئ.
+      </label>
+    </div>
+
+    <button type="submit" class="btn btn-red">حفظ البيانات وتفعيل الأسورة</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}أمان ميديكا{% endblock %}</title>
+  <style>
+    :root {
+      --red: #c62828;
+      --red-dark: #8e0000;
+      --blue: #0f4c81;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5c6773;
+      --border: #dce2ea;
+      --success-bg: #e8f5e9;
+      --success-text: #1b5e20;
+      --error-bg: #ffebee;
+      --error-text: #b71c1c;
+      --info-bg: #e3f2fd;
+      --info-text: #0d47a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(15, 76, 129, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { font-weight: bold; font-size: 1.15rem; }
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 14px;
+      font-size: 0.92rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 22px auto;
+      padding: 0 14px 36px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+    }
+    .flash {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+    .flash.success { background: var(--success-bg); color: var(--success-text); }
+    .flash.error { background: var(--error-bg); color: var(--error-text); }
+    .flash.info { background: var(--info-bg); color: var(--info-text); }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 0.95rem; }
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fff;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+    .footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">أمان ميديكا — نظام تعريف الطوارئ</div>
+    <nav class="nav">
+      <a href="{{ url_for('aman_medica.home') }}">الرئيسية</a>
+      <a href="{{ url_for('aman_medica.activate') }}">تفعيل أسورة</a>
+      <a href="{{ url_for('aman_medica.privacy') }}">الخصوصية</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+    <footer class="footer">
+      أداة تعريف طوارئ عبر NFC ولا تُعد بديلاً عن التقييم أو التشخيص الطبي المباشر ·
+      <a href="{{ url_for('aman_medica.privacy') }}">سياسة الخصوصية وإخلاء المسؤولية</a>
+    </footer>
+  </main>
+</body>
+</html>

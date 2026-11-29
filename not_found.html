@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}معرّف غير مفعّل — أمان ميديكا{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;">
+  <h1 style="margin-top:0;color:var(--red);font-size:1.3rem;">هذا المعرّف غير مفعّل بعد</h1>
+  <p style="color:var(--muted);">المعرّف: <strong>{{ tag_uid }}</strong></p>
+  <a class="btn btn-red" href="{{ url_for('aman_medica.activate', tag_uid=tag_uid) }}">تفعيل هذا المعرّف الآن</a>
+</div>
+{% endblock %}
